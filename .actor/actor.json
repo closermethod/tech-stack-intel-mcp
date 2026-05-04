@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "tech-stack-intel-mcp",
+  "title": "Tech Stack Intelligence MCP — Interpretation Layer for AI Sales Agents",
+  "description": "Tech Stack Intelligence MCP for AI sales agents. Interprets a company's tech stack into structured outreach implications: company maturity, buying committee, pain points, replacement opportunities, complementary tools, tailored pitch angles.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "dockerContextDir": ".",
+  "storages": { "dataset": { "actorInputSchemaId": "INPUT_SCHEMA" } },
+  "input": "./input_schema.json",
+  "categories": ["AI", "AGENTS", "MCP_SERVERS", "BUSINESS", "AUTOMATION"],
+  "isPublic": true
+}

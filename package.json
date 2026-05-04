@@ -1,0 +1,14 @@
+{
+  "name": "tech-stack-intel-mcp",
+  "version": "1.0.0",
+  "description": "Tech Stack Intelligence MCP for AI sales agents. Interprets a company's tech stack into structured outreach implications: company maturity, buying committee, pain points, replacement opportunities, complementary tools, tailored pitch angles.",
+  "main": "dist/main.js",
+  "type": "module",
+  "scripts": { "build": "tsc", "start": "node dist/main.js", "dev": "npx ts-node src/main.ts" },
+  "keywords": ["mcp", "tech-stack", "intent-data", "ai-agent", "ai-sdr", "outbound", "b2b-sales"],
+  "author": "Elisabeth Hitz <elibierhitz@gmail.com>",
+  "license": "MIT",
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0" },
+  "devDependencies": { "@types/node": "^20.0.0", "typescript": "^5.3.0", "ts-node": "^10.9.0" },
+  "engines": { "node": ">=18.0.0" }
+}

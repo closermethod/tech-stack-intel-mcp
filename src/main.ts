@@ -23,7 +23,7 @@ const MCP_META = {
   version: "1.0.0",
   last_verified: "2026-Q2",
   author: "Elisabeth Hitz",
-  homepage: "https://elisabethhitz-mcp.netlify.app",
+  homepage: "https://mcp.elisabethhitz.com",
   github: "https://github.com/closermethod/tech-stack-intel-mcp",
   jurisdiction_caveat: "Structured stack-interpretation framework. Verify with primary sources before outreach.",
 };

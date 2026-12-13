@@ -41,7 +41,7 @@ const STACK_TIERS = {
 // VENDOR INTERPRETATIONS (signal → implications)
 // =====================================================
 const VENDOR_SIGNALS: Record<string, any> = {
-  salesforce: { signal: "Uses Salesforce", implications: ["Sophisticated sales operation; revenue is owned by a VP/CRO", "Has RevOps team / admin (1+ FTE)", "Procurement involvement on $50K+ deals", "Legacy data integrations (multi-year custom dev work)"], common_pains: ["Salesforce admin cost (often $200K+/yr)", "Complex customizations slowing reporting", "Adoption gaps in field reps"], replace_or_complement: "Complement: tools that reduce Salesforce admin burden, improve adoption, simplify reporting", buying_committee: ["VP Sales / CRO", "RevOps Manager", "Salesforce Admin", "Procurement (on $50K+)"] },
+  salesforce: { signal: "Uses Salesforce", implications: ["Advanced sales operation; revenue is owned by a VP/CRO", "Has RevOps team / admin (1+ FTE)", "Procurement involvement on $50K+ deals", "Legacy data integrations (multi-year custom dev work)"], common_pains: ["Salesforce admin cost (often $200K+/yr)", "Complex customizations slowing reporting", "Adoption gaps in field reps"], replace_or_complement: "Complement: tools that reduce Salesforce admin burden, improve adoption, simplify reporting", buying_committee: ["VP Sales / CRO", "RevOps Manager", "Salesforce Admin", "Procurement (on $50K+)"] },
   hubspot: { signal: "Uses HubSpot", implications: ["Marketing-led company OR earlier-stage trying to consolidate stack", "Self-serve / PLG-friendly motion", "Smaller team, less admin overhead than Salesforce", "Often outgrowing HubSpot at $20M+ ARR"], common_pains: ["Hits HubSpot enterprise pricing wall ($800-2000/seat/mo)", "Limited custom object support vs Salesforce", "Reporting depth limitations at scale"], replace_or_complement: "Replace at $20M+ ARR with Salesforce OR complement with reporting tools (Sigma, Mode, dbt)", buying_committee: ["CMO or Marketing Ops", "VP Sales", "RevOps if exists"] },
   outreach: { signal: "Uses Outreach.io", implications: ["Mid-market+ outbound motion", "SDR team of 5+", "Pipeline-generation focus", "Likely also has Salesforce / HubSpot"], common_pains: ["High per-seat cost", "AI features paywalled", "Email deliverability issues at scale"], replace_or_complement: "Complement with: deliverability tools, AI personalization, intent data layered on top", buying_committee: ["VP Sales", "Sales Ops", "SDR Manager"] },
   apollo: { signal: "Uses Apollo.io", implications: ["Mid-market budget-conscious team", "Builds prospecting + outreach in one platform", "Often cost-optimization focused", "Likely 5-30 person SDR / AE team"], common_pains: ["Data quality vs ZoomInfo", "AI feature limitations", "Stack consolidation concerns"], replace_or_complement: "Complement with intent data (6sense), enrichment (Clay), or AI agents (11x, Persana)", buying_committee: ["Head of Sales", "Sales Ops"] },
@@ -60,9 +60,9 @@ const VENDOR_SIGNALS: Record<string, any> = {
 // MISSING-TOOL OPPORTUNITY MAP
 // =====================================================
 const COMPLEMENTARY_OPPORTUNITIES = {
-  has_crm_no_engagement: { trigger: "Has Salesforce/HubSpot but no Outreach/Apollo/Salesloft", opportunity: "Outbound engagement tool gap — pitch dedicated outbound platform OR AI SDR agent", buying_signal_score: 7 },
-  has_crm_no_intent_data: { trigger: "Has CRM but no 6sense/Bombora/Demandbase/Clearbit", opportunity: "Intent data gap — pitch ABM platform OR enrichment", buying_signal_score: 6 },
-  has_intent_no_ai_sdr: { trigger: "Has 6sense/Demandbase but no AI SDR agent", opportunity: "Pitch AI SDR (11x, Artisan, Regie) — perfect data foundation already in place", buying_signal_score: 9 },
+  has_crm_no_engagement: { trigger: "Has Salesforce/HubSpot but no Outreach/Apollo/Salesloft", opportunity: "Outbound engagement tool gap, pitch dedicated outbound platform OR AI SDR agent", buying_signal_score: 7 },
+  has_crm_no_intent_data: { trigger: "Has CRM but no 6sense/Bombora/Demandbase/Clearbit", opportunity: "Intent data gap, pitch ABM platform OR enrichment", buying_signal_score: 6 },
+  has_intent_no_ai_sdr: { trigger: "Has 6sense/Demandbase but no AI SDR agent", opportunity: "Pitch AI SDR (11x, Artisan, Regie), perfect data foundation already in place", buying_signal_score: 9 },
   has_marketo_no_intent: { trigger: "Marketo + no intent data", opportunity: "Pitch intent layer or migration to all-in-one", buying_signal_score: 6 },
   has_snowflake_no_observability: { trigger: "Snowflake + no Monte Carlo / Bigeye / Sundeck", opportunity: "Cost + quality observability gap", buying_signal_score: 7 },
   has_zendesk_no_ai_bot: { trigger: "Zendesk + no Forethought/Ada/Intercom AI", opportunity: "Pitch AI deflection layer", buying_signal_score: 7 },
@@ -87,7 +87,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "find_complement_opportunities",
-      description: "Returns tools the prospect is MISSING that complement their existing stack — high-conversion outbound angles.",
+      description: "Returns tools the prospect is MISSING that complement their existing stack, high-conversion outbound angles.",
       inputSchema: { type: "object", properties: { stack_list: { type: "array", items: { type: "string" } } }, required: ["stack_list"] },
     },
     {
@@ -183,10 +183,10 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       const matched = stackList.find(t => Object.keys(VENDOR_SIGNALS).some(v => t.includes(v)));
       const v = matched ? Object.entries(VENDOR_SIGNALS).find(([k]) => matched.includes(k))?.[1] as any : null;
       const angle = v ? {
-        subject: `Re: ${matched} — quick question`,
+        subject: `Re: ${matched}, quick question`,
         opening_hook: `Saw [Company] uses ${matched}. The teams I work with on similar stacks usually run into ${v.common_pains[0]}. Worth a 15-min comparison?`,
         proof_point: v.implications[0],
-      } : { subject: "Quick question on your stack", opening_hook: "Saw your stack — quick relevance check.", proof_point: "Generic" };
+      } : { subject: "Quick question on your stack", opening_hook: "Saw your stack, quick relevance check.", proof_point: "Generic" };
       result = { meta: MCP_META, your_product: args.your_product, primary_stack_signal: matched, angle };
       break;
     }

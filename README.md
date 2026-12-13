@@ -12,4 +12,4 @@ MIT
 
 ## Author
 
-Elisabeth Hitz · [elisabethhitz.com](https://elisabethhitz.com) · [MCP Hub](https://elisabethhitz-mcp.netlify.app)
+Elisabeth Hitz · [elisabethhitz.com](https://elisabethhitz.com) · [MCP Hub](https://mcp.elisabethhitz.com)
